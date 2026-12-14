@@ -1,0 +1,21 @@
+# Python 3.9 / aarch64 / Kubernetes 1.22 runtime dependencies
+
+# Validate and serialize ResourceProfile, ResourceState, and ResourceTopology.
+pydantic==2.13.4
+
+# Official Python client matching Kubernetes 1.22.
+kubernetes==22.6.0
+
+# Access Node Exporter and NPU Exporter HTTP endpoints.
+requests==2.32.5
+
+# Parse Prometheus text metrics returned by exporter endpoints.
+prometheus-client==0.25.0
+
+# Measure network latency and packet loss without invoking the ping command.
+icmplib==3.0.4
+
+# Expose the latest complete resource snapshot to downstream modules.
+fastapi>=0.115.0,<1.0.0
+uvicorn>=0.30.0,<1.0.0
+

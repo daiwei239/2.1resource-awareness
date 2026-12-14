@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.env
+*.pem
+*.key
+backend/collection-config.json
+backend/multi/collection-config-*.json
+backend/outputs/
+backend/runtime/
+backend/test-results/
+backend/multi/runtime/
+backend/multi/outputs/

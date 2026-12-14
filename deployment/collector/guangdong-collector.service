@@ -1,0 +1,28 @@
+[Unit]
+Description=Guangdong 2.1 resource collector connected to Ascend simulation
+Wants=ascend-replay.service
+After=network.target ascend-replay.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=guangdong-collector
+StateDirectoryMode=0700
+WorkingDirectory=/opt/guangdong-collector/current/backend
+EnvironmentFile=/etc/guangdong-collector.env
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/guangdong-collector/venv/bin/python /opt/guangdong-collector/current/deployment/collector/serve.py
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+KillMode=mixed
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

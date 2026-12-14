@@ -1,0 +1,12 @@
+{
+  "default_cluster_id": "C-AI-01",
+  "refresh_interval_seconds": 5.0,
+  "clusters": [
+    {
+      "cluster_id": "C-AI-01",
+      "enabled": true,
+      "collection_config": "../collection-config.example.json",
+      "refresh_interval_seconds": 1.0
+    }
+  ]
+}

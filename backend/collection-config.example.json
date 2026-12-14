@@ -1,0 +1,194 @@
+{
+  "cluster_id": null,
+  "cluster_type": "AI",
+  "region": "example-region",
+  "trace_id": null,
+  "npu_link_status_mapping": {},
+  "link_cost_scoring": {
+    "enabled": true,
+    "latency_upper_ms": 5.0,
+    "reference_bandwidth_gbps": 100.0,
+    "latency_weight": 0.7,
+    "bandwidth_weight": 0.3
+  },
+  "adaptive_sensing": {
+    "enabled": true,
+    "min_interval_seconds": 1.0,
+    "base_interval_seconds": 1.0,
+    "max_interval_seconds": 3.0,
+    "process_noise": 0.05,
+    "measurement_noise": 1.0,
+    "relative_noise_floor": 0.05,
+    "change_hazard": 0.02,
+    "change_threshold": 0.8,
+    "min_changed_signals_per_node": 2,
+    "graph_propagation_factor": 0.5,
+    "kubernetes_watch_enabled": true,
+    "event_debounce_seconds": 2.0,
+    "selective_collection_enabled": true,
+    "top_node_fraction": 1.0,
+    "full_calibration_interval_seconds": 300.0,
+    "static_refresh_interval_seconds": 3600.0,
+    "network_probe_interval_seconds": 30.0
+  },
+  "managed_resource_pool": {
+    "enabled": true,
+    "namespace": "demo4",
+    "pod_label_selector": "app=demo4-ssh",
+    "included_node_names": [
+      "192.0.2.166",
+      "192.0.2.167"
+    ]
+  },
+  "profile_defaults": {},
+  "node_profile_overrides": {
+    "192.0.2.166": {
+      "accelerator": {
+        "physical_card_total_count": 8,
+        "allocation_units_per_physical_card": 2
+      }
+    },
+    "192.0.2.167": {
+      "accelerator": {
+        "physical_card_total_count": 8,
+        "allocation_units_per_physical_card": 2
+      }
+    },
+    "198.51.100.13": {
+      "cpu": {
+        "cpu_model": "Sangfor aCloud vCPU"
+      },
+      "network_capability": {
+        "network_bandwidth_gbps": 10.0
+      }
+    },
+    "198.51.100.14": {
+      "cpu": {
+        "cpu_model": "Sangfor aCloud vCPU"
+      },
+      "network_capability": {
+        "network_bandwidth_gbps": 10.0
+      }
+    },
+    "198.51.100.15": {
+      "cpu": {
+        "cpu_model": "Sangfor aCloud vCPU"
+      },
+      "network_capability": {
+        "network_bandwidth_gbps": 10.0
+      }
+    }
+  },
+  "interfaces": [
+    {
+      "type": "kubernetes",
+      "kubeconfig_path": "~/.kube/config",
+      "context": null,
+      "required": true,
+      "included_node_names": [
+        "192.0.2.166",
+        "192.0.2.167"
+      ],
+      "excluded_namespaces": [
+        "kube-system",
+        "monitoring",
+        "loki"
+      ],
+      "volcano_group": "scheduling.volcano.sh",
+      "volcano_version": "v1beta1"
+    },
+    {
+      "type": "node_exporter_pod",
+      "namespace": "monitoring",
+      "pod_name_prefix": "node-exporter-",
+      "label_selector": null,
+      "container_name": "node-exporter",
+      "rootfs_path": "/rootfs",
+      "sysfs_path": "/host/sys",
+      "timeout_seconds": 10,
+      "required": false,
+      "max_workers": 4,
+      "tcp_latency_enabled": true,
+      "tcp_latency_port": 9100,
+      "tcp_latency_sample_count": 1,
+      "tcp_latency_batch_count": 2,
+      "tcp_latency_connect_timeout_seconds": 1,
+      "tcp_latency_exec_timeout_seconds": 60,
+      "tcp_latency_node_addresses": {},
+      "disk_device_patterns": [
+        "^sd[a-z]+$",
+        "^vd[a-z]+$",
+        "^xvd[a-z]+$",
+        "^nvme[0-9]+n[0-9]+$"
+      ]
+    },
+    {
+      "type": "ascend_device_plugin_pod",
+      "namespace": "mindx-dl",
+      "pod_name_prefix": "ascend-device-plugin-daemonset-",
+      "label_selector": null,
+      "container_name": "device-plugin-01",
+      "dmi_table_path": "/sys/firmware/dmi/tables/DMI",
+      "timeout_seconds": 10,
+      "required": false,
+      "max_workers": 4,
+      "cpu_model_patterns": {
+        "7286Z": "Kunpeng 920 7286Z"
+      }
+    },
+    {
+      "type": "node_exporter",
+      "scheme": "http",
+      "port": 9100,
+      "path": "/metrics",
+      "timeout_seconds": 5,
+      "verify_tls": true,
+      "required": false,
+      "max_workers": 4,
+      "node_addresses": {},
+      "filesystem_mountpoints": [
+        "/kube",
+        "/data",
+        "/"
+      ],
+      "network_interfaces": {
+        "192.0.2.166": [
+          "enp162s0f0",
+          "enp162s0f1"
+        ],
+        "192.0.2.167": [
+          "enp162s0f0",
+          "enp162s0f1"
+        ]
+      },
+      "default_network_interfaces": [],
+      "network_bandwidth_mode": "sum",
+      "disk_device_patterns": {},
+      "default_disk_device_patterns": [
+        "^nvme[0-9]+n[0-9]+$"
+      ]
+    },
+    {
+      "type": "npu_exporter",
+      "scheme": "http",
+      "port": 8082,
+      "path": "/metrics",
+      "timeout_seconds": 5,
+      "verify_tls": true,
+      "required": false,
+      "max_workers": 4,
+      "node_addresses": {},
+      "hbm_value_unit": "mib"
+    },
+    {
+      "type": "icmp",
+      "count": 10,
+      "interval_seconds": 0.2,
+      "timeout_seconds": 1,
+      "privileged": true,
+      "required": false,
+      "max_workers": 4,
+      "node_addresses": {}
+    }
+  ]
+}
